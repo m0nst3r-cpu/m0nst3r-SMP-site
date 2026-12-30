@@ -121,9 +121,9 @@ body.modal-open{overflow:hidden}
 .tps-card:hover,.tps-card:focus-visible{transform:scale(1.055);border-color:#c9a5ff99;box-shadow:0 0 0 1px #b58be833,0 18px 48px #0006;animation:tps-card-pulse 1.8s ease-in-out infinite}
 .tps-card:focus-visible{outline:2px solid var(--light);outline-offset:4px}
 @keyframes tps-card-pulse{0%,100%{box-shadow:0 0 0 1px #b58be833,0 14px 35px #0004}50%{box-shadow:0 0 0 5px #b58be81c,0 20px 48px #0007}}
-.tps-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:#09070dd9;backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.tps-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:stretch;padding:0;background:#09070dd9;backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
 .tps-modal.is-open{opacity:1;visibility:visible}
-.tps-fullscreen{width:min(100%,1100px);height:min(100%,760px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,64px);border:1px solid #c9a5ff55;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,#493264 0%,#251d32 42%,#17131f 100%);box-shadow:0 35px 120px #000b;transform:scale(.88);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .4s ease;overflow:hidden}
+.tps-fullscreen{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,64px);border:1px solid #c9a5ff55;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,#493264 0%,#251d32 42%,#17131f 100%);box-shadow:0 35px 120px #000b;transform:scale(.88);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .4s ease;overflow:hidden}
 .tps-modal.is-open .tps-fullscreen{transform:scale(1);opacity:1}
 .tps-close{position:absolute;right:24px;top:20px;width:44px;height:44px;border:1px solid #ffffff22;border-radius:50%;background:#ffffff0b;color:#eee;font-size:26px;cursor:pointer}
 .tps-kicker{font-size:11px;letter-spacing:3px;color:#c9a5ff;font-weight:800}
