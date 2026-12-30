@@ -1,1 +1,181 @@
-<!-- m0nst3r SMP website deployment -->
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15121d">
+  <title>m0nst3r SMP — Minecraft сервер</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="m0nst3r SMP — главная">
+      <span class="brand-mark">M</span><span>m0nst3r<span class="brand-muted"> SMP</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav class="nav" id="nav">
+      <a class="nav-link active" href="#home">Главная</a>
+      <a class="nav-link" href="#rules">Правила</a>
+      <a class="nav-link" href="#donate">Привилегии</a>
+      <a class="nav-link" href="#players">Игроки</a>
+      <a class="nav-link" href="#news">Новости</a>
+      <a class="nav-link" href="#support">Поддержка</a>
+    </nav>
+    <div class="header-actions">
+      <a class="telegram-icon" href="https://t.me/m0nst3r_tg" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал m0nst3r SMP" title="Telegram">
+        <img class="telegram-logo" src="https://telegram.org/img/t_logo.png" alt="" aria-hidden="true">
+      </a>
+      <a class="discord-icon" href="https://discord.gg/egerAAwZT8" target="_blank" rel="noopener noreferrer" aria-label="Discord m0nst3r SMP" title="Discord">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/discord.svg" alt="" aria-hidden="true">
+      </a>
+      <a class="header-status" href="#status"><span class="pulse"></span> Сервер онлайн</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> MINECRAFT SURVIVAL PROJECT</div>
+        <h1>ТВОЙ МИР.<br><span class="gradient-text">ТВОИ ПРИКЛЮЧЕНИЯ.</span></h1>
+        <p class="hero-description">Добро пожаловать на m0nst3r SMP — место, где начинается твоя история.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="openConnect"><span>Подключиться к серверу</span><span aria-hidden="true">↗</span></button>
+          <a class="button button-ghost" href="#about">О сервере <span>↓</span></a>
+        </div>
+
+      </div>
+      <div class="hero-art" aria-label="Декоративная иллюстрация Minecraft">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="cube cube-back"></div><div class="cube cube-main"><span> M </span></div>
+        <div class="cube cube-small"></div>
+        <div class="float-tag tag-top"><span class="tag-dot"></span> SURVIVAL</div>
+        <div class="float-tag tag-bottom">✦ &nbsp; BUILD YOUR WORLD</div>
+        <div class="art-glow"></div>
+      </div>
+      <div class="hero-bottom">
+        <span>ИССЛЕДУЙ · СТРОЙ · ВЫЖИВАЙ</span><span>01 / WELCOME</span>
+      </div>
+    </section>
+
+    <section class="section stats-section" id="status">
+      <div class="section-heading">
+        <div><div class="eyebrow">LIVE SERVER INFO</div><h2>Сервер <span class="gradient-text">сейчас</span></h2></div>
+        <span class="live-label" id="liveLabel"><span class="pulse"></span> ЗАГРУЗКА</span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card status-card"><div class="stat-top"><span>СТАТУС</span><span class="stat-icon">◉</span></div><strong class="stat-value" id="serverStatus">...</strong><small id="serverStatusText">Проверяем сервер</small></article>
+        <article class="stat-card"><div class="stat-top"><span>ИГРОКИ</span><span class="stat-icon">♟</span></div><strong class="stat-value"><span id="onlineCount">—</span><i> / 20</i></strong><small>Сейчас на сервере</small></article>
+        <article class="stat-card"><div class="stat-top"><span>ВЕРСИЯ</span><span class="stat-icon">▦</span></div><strong class="stat-value">26.3</strong></article>
+        <article class="stat-card"><div class="stat-top"><span>TPS</span><span class="stat-icon">⌁</span></div><strong class="stat-value" id="serverTps">—</strong><small>Среднее за 1 минуту</small></article>
+        
+      </div>
+      
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="about-visual"><div class="visual-grid"></div><div class="visual-label">M0NST3R<br><b> SMP</b></div><div class="visual-caption">SURVIVAL WORLD / EST. 2026</div></div>
+      <div class="about-copy"><div class="eyebrow">ABOUT THE PROJECT</div><h2>Больше, чем<br><span class="gradient-text">просто выживание.</span></h2><p>m0nst3r SMP — сервер для тех, кто любит исследовать мир, строить собственные проекты и играть вместе. Здесь важны не только приключения, но и люди, с которыми ты их разделяешь.</p><div class="feature-list"><div><span>✦</span> Свободное выживание</div><div><span>✦</span> PvP и игровые события</div><div><span>✦</span> Сообщество игроков</div></div></div>
+    </section>
+
+    <section class="section anticheat-section" id="anticheat">
+      <div class="anticheat-panel">
+        <div class="anticheat-mark">盾</div>
+        <div class="anticheat-copy">
+          <div class="eyebrow">FAIR PLAY & SERVER SECURITY</div>
+          <h2>Честная игра.<br><span class="gradient-text">Защита от читов.</span></h2>
+          <p>Мы не поддерживаем читы и нечестные преимущества. Информация о конкретной античит-системе появится после проверки установленной конфигурации сервера.</p>
+          <span class="anticheat-status">Система античита — уточняется</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="section-heading"><div><div class="eyebrow">PLAY FAIR</div><h2>Правила <span class="gradient-text">сервера</span></h2></div><p class="heading-note">Уважай игроков и сохраняй комфортную игру для всех.</p></div>
+      <div class="rules-grid">
+        <article class="info-card"><span class="card-number">01</span><div class="card-icon">◇</div><h3>Уважение</h3><p>Не оскорбляй игроков, не занимайся травлей и провокациями.</p></article>
+        <article class="info-card"><span class="card-number">02</span><div class="card-icon">⌘</div><h3>Честная игра</h3><p>Запрещены читы, макросы и другие способы нечестного преимущества.</p></article>
+        <article class="info-card"><span class="card-number">03</span><div class="card-icon">▧</div><h3>Чужие постройки</h3><p>Не гриферить, не воровать и не портить чужие территории.</p></article>
+        <article class="info-card"><span class="card-number">04</span><div class="card-icon">⚔</div><h3>PvP</h3><p>Соблюдай правила PvP и не используй баги для обхода игровых ограничений.</p></article>
+      </div>
+      <div class="notice"><span>ⓘ</span><p>Это предварительный макет правил. Перед публикацией замени примеры на утверждённые правила своего сервера и актуальную систему наказаний.</p></div>
+    </section>
+
+    <section class="section" id="donate">
+      <div class="section-heading"><div><div class="eyebrow">SUPPORT THE SERVER</div><h2>Игровые <span class="gradient-text">привилегии</span></h2></div><p class="heading-note">Информация о возможностях игровых групп.</p></div>
+      <div class="rank-grid">
+        <article class="rank-card"><div class="rank-symbol rank-vip">✦</div><span class="rank-label">PLAYER</span><h3>VIP</h3><p>Дополнительные удобства и особый статус на сервере.</p><ul><li>Цветной префикс</li><li>Особое оформление в чате</li><li>Дополнительные возможности</li></ul><div class="rank-purchase"><span class="rank-price">50 ₽</span><span class="coming-soon">Скоро</span></div></article>
+        <article class="rank-card rank-featured"><div class="featured-label">STAFF</div><div class="rank-symbol rank-mod">⬡</div><span class="rank-label">TEAM</span><h3>Модератор</h3><p>Игровая роль команды, отвечающей за порядок.</p><ul><li>Модерация чата</li><li>Работа с жалобами</li><li>Помощь игрокам</li></ul><div class="rank-purchase"><span class="rank-price">150 ₽</span><span class="coming-soon">Скоро</span></div></article>
+        <article class="rank-card"><div class="rank-symbol rank-admin">♛</div><span class="rank-label">ADMINISTRATION</span><h3>Администратор</h3><p>Административная роль для управления сервером.</p><ul><li>Администрирование</li><li>Настройка сервера</li><li>Контроль проекта</li></ul><div class="rank-purchase"><span class="rank-price">1500 ₽</span><span class="coming-soon">Скоро</span></div></article>
+      </div>
+      <div class="service-shop">
+        <div class="service-heading"><div><div class="eyebrow">ACCOUNT SERVICES</div><h3>Снятие <span class="gradient-text">наказаний</span></h3></div><p>Услуги для своего аккаунта. Перед оплатой потребуется подтверждение администрацией.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg></span><h4>Снять мут</h4><p>Снятие действующего ограничения чата.</p><strong>10 ₽</strong><span class="coming-soon">Скоро</span></article>
+          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg></span><h4>Снять предупреждение</h4><p>Снятие одного действующего предупреждения.</p><strong>35 ₽</strong><span class="coming-soon">Скоро</span></article>
+          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg></span><h4>Разбан</h4><p>Подача заявки на пересмотр бана. Не гарантирует снятие наказания.</p><strong>100 ₽</strong><span class="coming-soon">Скоро</span></article>
+        </div>
+      </div>
+      <p class="demo-note">Оплата пока недоступна. Покупка привилегий и услуг появится позже.</p>
+    </section>
+
+    <section class="section" id="players">
+      <div class="section-heading"><div><div class="eyebrow">THE COMMUNITY</div><h2>Игроки <span class="gradient-text">онлайн</span></h2></div><span class="online-counter"><span class="pulse"></span><b id="playersCounter">5</b> В СЕТИ</span></div>
+      <div class="players-panel" id="playersList">
+        <div class="players-head"><span>ИГРОК</span><span>ГРУППА</span><span>СТАТУС</span></div>
+        <div class="players-empty">Загружаем список игроков…</div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="section-heading"><div><div class="eyebrow">WHAT'S NEW</div><h2>Новости <span class="gradient-text">проекта</span></h2></div><span class="heading-note">Последние события и обновления</span></div>
+      <div class="news-grid">
+        <article class="news-card"><div class="news-art news-art-one"><span>UPDATE</span><b>01</b></div><div class="news-content"><div class="news-meta">ОБНОВЛЕНИЕ <span>·</span> 30.12.2026</div><h3>Добро пожаловать на m0nst3r SMP</h3><p>Здесь будут публиковаться новости о развитии сервера и важных изменениях.</p><a href="#" class="text-link" id="newsFollow">Следить за новостями ↗</a></div></article>
+        <article class="news-card"><div class="news-art news-art-two"><span>COMMUNITY</span><b>02</b></div><div class="news-content"><div class="news-meta">СООБЩЕСТВО <span>·</span> СКОРО</div><h3>Играй вместе с друзьями</h3><p>Анонсы событий, активности и другая информация для игроков.</p><a href="#support" class="text-link">Подробнее ↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="section support-section" id="support">
+      <div class="support-box"><div class="support-orb"></div><div class="eyebrow">NEED SOME HELP?</div><h2>Есть вопросы?<br><span class="gradient-text">Мы на связи.</span></h2><p>По вопросам игры, жалобам и предложениям обращайся к администрации сервера.</p><div class="hero-actions"><span class="button button-primary support-contact-pending" aria-disabled="true">Обратиться за помощью — скоро</span><a class="button button-ghost" href="#rules">Правила сервера</a></div><small>Новости — в наших сообществах Telegram и Discord.</small></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">M</span><span>m0nst3r<span class="brand-muted"> SMP</span></span></a><span>© 2026 m0nst3r SMP. Неофициальный сервер Minecraft.</span><a href="#home">Наверх ↑</a></footer>
+  <div class="connect-modal" id="connectModal" aria-hidden="true">
+    <div class="connect-backdrop" data-close-connect></div>
+    <section class="connect-dialog" role="dialog" aria-modal="true" aria-labelledby="connectTitle">
+      <button class="connect-close" id="closeConnect" aria-label="Закрыть">×</button>
+      <div class="eyebrow">JOIN M0NST3R SMP</div>
+      <h2 id="connectTitle">Подключение к <span class="gradient-text">серверу</span></h2>
+      <p class="connect-intro">Скопируй адрес и добавь сервер в Minecraft Java Edition.</p>
+      <div class="connect-version"><span>ВЕРСИЯ СЕРВЕРА</span><strong>26.3</strong><small>Paper · Java Edition</small></div>
+      <div class="connect-address"><code id="serverIp">substrate-dt.tun.ply.gg</code><button class="button button-primary" id="copyIp">Скопировать IP</button></div>
+      <div class="connect-steps">
+        <b>Как подключиться</b>
+        <ol>
+          <li>Запусти <strong>Minecraft Java Edition</strong>.</li>
+          <li>Открой раздел <strong>«Сетевая игра»</strong>.</li>
+          <li>Нажми <strong>«Добавить сервер»</strong>.</li>
+          <li>Вставь IP в поле адреса и нажми <strong>«Готово»</strong>.</li>
+          <li>Выбери m0nst3r SMP в списке и нажми <strong>«Подключиться»</strong>.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">IP скопирован</div>
+  <div class="social-modal" id="socialModal" aria-hidden="true">
+    <div class="social-backdrop" data-close-social></div>
+    <section class="social-dialog" role="dialog" aria-modal="true" aria-labelledby="socialTitle">
+      <button class="connect-close" id="closeSocial" aria-label="Закрыть">×</button>
+      <div class="eyebrow">FOLLOW M0NST3R SMP</div>
+      <h2 id="socialTitle">Следить за <span class="gradient-text">новостями</span></h2>
+      <p>Выбери удобную платформу — там будут новости и объявления сервера.</p>
+      <div class="social-choices">
+        <a class="button button-primary" href="https://t.me/m0nst3r_tg" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+        <a class="button button-ghost" href="https://discord.gg/egerAAwZT8" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
