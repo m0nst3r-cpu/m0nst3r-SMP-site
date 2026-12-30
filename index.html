@@ -139,7 +139,7 @@ body.modal-open{overflow:hidden}
       <a class="discord-icon" href="https://discord.gg/egerAAwZT8" target="_blank" rel="noopener noreferrer" aria-label="Discord m0nst3r SMP" title="Discord">
         <img src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/discord.svg" alt="" aria-hidden="true">
       </a>
-      <a class="header-status" href="#status"><span class="pulse"></span> Сервер онлайн</a>
+      <a class="header-status" id="headerStatus" href="#status"><span class="pulse"></span> <span id="headerStatusText">Проверка...</span></a>
     </div>
   </header>
 
@@ -367,6 +367,9 @@ function setServerState(online, message) {
   status.textContent = online ? "ONLINE" : "OFFLINE";
   status.classList.toggle("online-text", online);
   statusText.textContent = message;
+  const header = document.getElementById("headerStatus");
+  document.getElementById("headerStatusText").textContent = online ? "Сервер онлайн" : "Сервер офлайн";
+  header.querySelector(".pulse").style.background = online ? "#55d995" : "#e56b75";
   liveLabel.innerHTML = '<span class="pulse"></span> ' + (online ? "LIVE STATUS" : "СТАТУС СЕРВЕРА");
 }
 function renderPlayers(names) {
@@ -428,6 +431,7 @@ async function updateServerStatus() {
     renderPlayers(online ? data.players?.list : []);
   } catch {
     setServerState(false, "Не удалось получить статус");
+    document.getElementById("headerStatusText").textContent = "Нет данных";
     document.getElementById("onlineCount").textContent = "—";
     document.getElementById("playersCounter").textContent = "—";
     renderPlayers([]);
