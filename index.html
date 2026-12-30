@@ -115,6 +115,35 @@ body.modal-open{overflow:hidden}
 .discord-icon img{width:24px;height:24px;max-width:none;max-height:none;object-fit:contain;object-position:center;filter:brightness(0) invert(1);display:block;transform:none}
 @media(max-width:650px){.telegram-icon,.discord-icon{width:34px;height:34px}.telegram-icon .telegram-logo{width:34px;height:34px}.discord-icon img{width:23px;height:23px}}
 
+
+/* TPS interactive card and full-screen performance view */
+.tps-card{cursor:pointer;transform-origin:center;will-change:transform;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.tps-card:hover,.tps-card:focus-visible{transform:scale(1.055);border-color:#c9a5ff99;box-shadow:0 0 0 1px #b58be833,0 18px 48px #0006;animation:tps-card-pulse 1.8s ease-in-out infinite}
+.tps-card:focus-visible{outline:2px solid var(--light);outline-offset:4px}
+@keyframes tps-card-pulse{0%,100%{box-shadow:0 0 0 1px #b58be833,0 14px 35px #0004}50%{box-shadow:0 0 0 5px #b58be81c,0 20px 48px #0007}}
+.tps-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:#09070dd9;backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.tps-modal.is-open{opacity:1;visibility:visible}
+.tps-fullscreen{width:min(100%,1100px);height:min(100%,760px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,64px);border:1px solid #c9a5ff55;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,#493264 0%,#251d32 42%,#17131f 100%);box-shadow:0 35px 120px #000b;transform:scale(.88);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .4s ease;overflow:hidden}
+.tps-modal.is-open .tps-fullscreen{transform:scale(1);opacity:1}
+.tps-close{position:absolute;right:24px;top:20px;width:44px;height:44px;border:1px solid #ffffff22;border-radius:50%;background:#ffffff0b;color:#eee;font-size:26px;cursor:pointer}
+.tps-kicker{font-size:11px;letter-spacing:3px;color:#c9a5ff;font-weight:800}
+.tps-heading{font:700 clamp(30px,6vw,64px) Unbounded,sans-serif;margin:18px 0 34px;letter-spacing:-2px}
+.tps-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(30px,7vh,70px)}
+.tps-metric{padding:22px;border:1px solid #ffffff1b;border-radius:16px;background:#ffffff08;min-width:0}
+.tps-metric span{display:block;color:#a99db6;font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:14px}
+.tps-metric strong{font:700 clamp(24px,4vw,42px) Unbounded,sans-serif}
+.tps-strip-wrap{padding:22px;border:1px solid #c9a5ff33;border-radius:18px;background:#100d1780}
+.tps-strip-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px;color:#b9abc9;font-size:10px;letter-spacing:1.5px;font-weight:800}
+.tps-strip-head strong{color:#e8d9ff;font:700 14px Unbounded}
+.tps-strip{height:18px;border-radius:20px;background:linear-gradient(90deg,#e36d7a 0%,#e9bd65 45%,#55d995 100%);position:relative;box-shadow:inset 0 2px 5px #0005}
+.tps-strip-marker{position:absolute;top:50%;left:100%;width:12px;height:30px;border:2px solid white;border-radius:8px;background:#a878df;transform:translate(-50%,-50%);box-shadow:0 0 18px #c9a5ff}
+.tps-strip-scale{display:flex;justify-content:space-between;margin-top:13px;color:#81768e;font-size:9px}
+@media(max-width:650px){.site-header{gap:9px}.brand{min-width:0;font-size:16px}.header-actions{order:2;margin-left:auto;gap:8px}.menu-toggle{order:3;padding:4px 0 4px 4px}.tps-modal{padding:0}.tps-fullscreen{width:100%;height:100%;max-height:none;border-radius:0;padding:28px 20px}.tps-metrics{gap:8px}.tps-metric{padding:14px 10px}.tps-metric span{font-size:8px;letter-spacing:1px}.tps-metric strong{font-size:clamp(19px,6vw,30px)}.tps-strip-wrap{padding:16px}.tps-heading{margin-bottom:26px}}
+@media(max-width:370px){.site-header{padding-left:14px;padding-right:14px}.brand{font-size:14px;gap:7px}.brand-mark{width:30px;height:30px}.header-actions{gap:6px}.telegram-icon,.discord-icon{width:31px;height:31px}}
+html,body{max-width:100%;overflow-x:clip}
+main,.section,.section-heading,.stats-grid,.stats-grid>*{min-width:0;max-width:100%}
+img,svg,video,iframe{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -177,7 +206,7 @@ body.modal-open{overflow:hidden}
         <article class="stat-card status-card"><div class="stat-top"><span>СТАТУС</span><span class="stat-icon">◉</span></div><strong class="stat-value" id="serverStatus">...</strong><small id="serverStatusText">Проверяем сервер</small></article>
         <article class="stat-card"><div class="stat-top"><span>ИГРОКИ</span><span class="stat-icon">♟</span></div><strong class="stat-value"><span id="onlineCount">—</span><i> / 20</i></strong><small>Сейчас на сервере</small></article>
         <article class="stat-card"><div class="stat-top"><span>ВЕРСИЯ</span><span class="stat-icon">▦</span></div><strong class="stat-value">26.3</strong></article>
-        <article class="stat-card"><div class="stat-top"><span>TPS</span><span class="stat-icon">⌁</span></div><strong class="stat-value" id="serverTps">—</strong><small>Среднее за 1 минуту</small></article>
+        <article class="stat-card tps-card" id="tpsCard" role="button" tabindex="0" aria-label="Открыть подробную статистику TPS"><div class="stat-top"><span>TPS</span><span class="stat-icon">⌁</span></div><strong class="stat-value" id="serverTps">—</strong><small>Среднее за 1 минуту</small></article>
         
       </div>
       
@@ -251,6 +280,23 @@ body.modal-open{overflow:hidden}
   </main>
 
   <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">M</span><span>m0nst3r<span class="brand-muted"> SMP</span></span></a><span>© 2026 m0nst3r SMP. Неофициальный сервер Minecraft.</span><a href="#home">Наверх ↑</a></footer>
+  <div class="tps-modal" id="tpsModal" aria-hidden="true">
+    <section class="tps-fullscreen" role="dialog" aria-modal="true" aria-labelledby="tpsTitle">
+      <button class="tps-close" id="closeTps" aria-label="Закрыть">×</button>
+      <div class="tps-kicker">LIVE SERVER PERFORMANCE</div>
+      <h2 class="tps-heading" id="tpsTitle">TPS <span class="gradient-text">мониторинг</span></h2>
+      <div class="tps-metrics">
+        <div class="tps-metric"><span>СРЕДНЕЕ</span><strong id="tpsAverage">—</strong></div>
+        <div class="tps-metric"><span>МИНИМУМ</span><strong id="tpsMinimum">—</strong></div>
+        <div class="tps-metric"><span>МАКСИМУМ</span><strong id="tpsMaximum">—</strong></div>
+      </div>
+      <div class="tps-strip-wrap">
+        <div class="tps-strip-head"><span>ТЕКУЩИЙ TPS</span><strong id="tpsCurrent">—</strong></div>
+        <div class="tps-strip" role="meter" aria-label="Текущий TPS" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="tpsMeter"><span class="tps-strip-marker" id="tpsMarker"></span></div>
+        <div class="tps-strip-scale"><span>0 TPS</span><span>10 TPS</span><span>20 TPS</span></div>
+      </div>
+    </section>
+  </div>
   <div class="connect-modal" id="connectModal" aria-hidden="true">
     <div class="connect-backdrop" data-close-connect></div>
     <section class="connect-dialog" role="dialog" aria-modal="true" aria-labelledby="connectTitle">
@@ -404,6 +450,37 @@ function renderPlayers(names) {
   });
 }
 // Update TPS only. MSPT remains disabled.
+
+const tpsModal = document.getElementById("tpsModal");
+const tpsCard = document.getElementById("tpsCard");
+const closeTps = document.getElementById("closeTps");
+const tpsSamples = [];
+function setTpsModal(open) {
+  tpsModal.classList.toggle("is-open", open);
+  tpsModal.setAttribute("aria-hidden", String(!open));
+  document.body.classList.toggle("modal-open", open || connectModal.classList.contains("is-open") || socialModal.classList.contains("is-open"));
+  if (open) closeTps.focus();
+  else tpsCard.focus();
+}
+tpsCard.addEventListener("click", () => setTpsModal(true));
+tpsCard.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setTpsModal(true); } });
+closeTps.addEventListener("click", () => setTpsModal(false));
+tpsModal.addEventListener("click", event => { if (event.target === tpsModal) setTpsModal(false); });
+function renderTpsMetrics(average) {
+  const min = tpsSamples.length ? Math.min(...tpsSamples) : NaN;
+  const max = tpsSamples.length ? Math.max(...tpsSamples) : NaN;
+  document.getElementById("tpsAverage").textContent = Number.isFinite(average) ? average.toFixed(2) : "—";
+  document.getElementById("tpsMinimum").textContent = Number.isFinite(min) ? min.toFixed(2) : "—";
+  document.getElementById("tpsMaximum").textContent = Number.isFinite(max) ? max.toFixed(2) : "—";
+  document.getElementById("tpsCurrent").textContent = Number.isFinite(tpsSamples.at(-1)) ? tpsSamples.at(-1).toFixed(2) : "—";
+  const current = tpsSamples.at(-1);
+  const pct = Number.isFinite(current) ? Math.max(0, Math.min(100, current / 20 * 100)) : 0;
+  document.getElementById("tpsMarker").style.left = pct + "%";
+  const meter = document.getElementById("tpsMeter");
+  meter.setAttribute("aria-valuenow", String(Number.isFinite(current) ? current : 0));
+}
+document.addEventListener("keydown", event => { if (event.key === "Escape" && tpsModal.classList.contains("is-open")) setTpsModal(false); });
+
 async function updatePerformanceStatus() {
   const tpsElement = document.getElementById("serverTps");
   if (!tpsElement) return;
@@ -414,8 +491,11 @@ async function updatePerformanceStatus() {
     if (data.status !== "online") throw new Error("Server is offline");
     const tps = Number(data.tps?.["1m"]);
     tpsElement.textContent = Number.isFinite(tps) ? tps.toFixed(2) : "—";
+    if (Number.isFinite(tps)) { tpsSamples.push(tps); if (tpsSamples.length > 120) tpsSamples.shift(); }
+    renderTpsMetrics(tps);
   } catch {
     tpsElement.textContent = "—";
+    renderTpsMetrics(NaN);
   }
 }
 async function updateServerStatus() {
